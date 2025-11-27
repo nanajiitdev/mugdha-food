@@ -12,5 +12,5 @@ import react from '@vitejs/plugin-react'
 
 export default defineConfig({
   plugins: [react()],
-  base: "/mugdha-food/",   // IMPORTANT: repo name
+  base: "/",   // IMPORTANT: repo name
 })
