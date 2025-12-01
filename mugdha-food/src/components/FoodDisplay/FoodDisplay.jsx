@@ -3,36 +3,33 @@ import "./FoodDisplay.css";
 import { StoreContext } from "../../context/StoreContext";
 import FoodItem from "../FoodItem/FoodItem";
 
-const FoodDisplay = ({ category = "All" }) => {
-   
-  const { food_list } = useContext(StoreContext);
+const FoodDisplay = ({ foodList, category }) => {
 
-  // Debug
-  console.log("food_list:", food_list);
-  console.log("category:", category);
+  const { addToCart } = useContext(StoreContext);
 
-  if (!food_list) {
-    return <h2>Loading...</h2>;
-  }
+  // Filter foods by category
+  const filteredFoods =
+    category === "All"
+      ? foodList
+      : foodList.filter((food) => food.category === category);
 
   return (
     <div className="food-display" id="food-display">
-      <h2>Top dishes near you</h2>
+      <h2>Top Dishes</h2>
 
       <div className="food-display-list">
-        {food_list.map((item,index) => {
-          if(category==="All" || category===item.category){
-           return <FoodItem
-            key={item._id}
-            id={item._id}
+        {filteredFoods.map((item) => (
+          <FoodItem
+            key={item.id}
+            id={item.id}
             name={item.name}
-            description={item.description}
             price={item.price}
-            image={item.image}
-           />
-          }
-          
-        })}
+            description={item.description}
+            image={item.imageBase64}
+            category={item.category}
+            addToCart={() => addToCart(item.id)}
+          />
+        ))}
       </div>
     </div>
   );

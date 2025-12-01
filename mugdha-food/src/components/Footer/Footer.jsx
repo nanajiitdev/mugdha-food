@@ -1,43 +1,35 @@
-import React from 'react'
-import './Footer.css'
-import { assets } from '../../assets/assets'
+import React from "react";
+import "./Footer.css";
+
 const Footer = () => {
   return (
-    <div className='footer' id='footer'>
-        <div className="footer-content">
-             <div className="footer-content-left">
-                 <img src={assets.logo} alt='' className='footer-logo' />
-                <p>MugDha food : Choose from a diverse menu featuring a delectable array of dishes crafted with the finest ingredients and culinary expertise. Our mission is to satisfy your cravings and elevate your dining expertise,one delicious meal at a time.</p>
-                <div className="footer-social-icons">
-                    <img src={assets.facebook_icon} alt="" />
-                    <img src={assets.twitter_icon} alt="" />
-                    <img src={assets.linkedin_icon} alt="" />
-                </div>
-             </div>
-             <div className="footer-content-center">
-               
-                <h2>Company</h2>
-                <ul>
-                   <li>Home</li>
-                   <li>About us</li>
-                   <li>Delivery</li>
-                   <li>Privacy policy</li>
-                </ul>
+    <div className="footer" id="contact">
+      <div className="footer-content">
 
-                </div>
-               <div className="footer-content-right">
-                <h2>GET IN TUCH</h2>
-                <ul>
-                    <li>8520004734</li>
-                    <li>contact@tomato.com</li>
-                </ul>
-               </div>  
-       
+        <div className="footer-section">
+          <h3>Mugdha Foodie</h3>
+          <p>Delicious food delivered to your doorstep.</p>
         </div>
-        <hr/>
-        <p className='footer-copyright'>Copyrights 2026 @ mugdhafoodie.com - All Right Reserved.</p>
-        </div>
-  )             
-}
 
-export default Footer
+        <div className="footer-section">
+          <h3>Quick Links</h3>
+          <a href="/">Home</a>
+          <a href="#explore-menu">Menu</a>
+          <a href="#food-display">Dishes</a>
+        </div>
+
+        <div className="footer-section">
+          <h3>Contact</h3>
+          <p>Phone: 99999-88888</p>
+          <p>Email: info@mugdhafoodie.com</p>
+        </div>
+
+      </div>
+
+      <hr />
+      <p className="footer-bottom">© 2025 Mugdha Foodie. All Rights Reserved.</p>
+    </div>
+  );
+};
+
+export default Footer;

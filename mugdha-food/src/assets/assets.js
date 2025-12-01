@@ -60,12 +60,15 @@ import profile_icon from './profile_icon.png'
 import bag_icon from './bag_icon.png'
 import logout_icon from './logout_icon.png'
 import parcel_icon from './parcel_icon.png'
-
+import orange_icon from './orange-icon.png'
+import doosa_icon from './doosa_icon.png'
 
 export const assets = {
     logo,
     logo_footer,
     basket_icon,
+    doosa_icon,
+    orange_icon,
     header_img,
     search_icon,
     rating_starts,
@@ -117,6 +120,10 @@ export const menu_list = [
     {
         menu_name: "Noodles",
         menu_image: menu_8
+    },
+ {
+        menu_name: "Tiffins",
+        menu_image: doosa_icon
     }]
 
 export const food_list = [
@@ -350,4 +357,14 @@ export const food_list = [
         description: "Food provides essential nutrients for overall health and well-being",
         category: "Noodles"
     }
+    , {
+        _id: "33",
+        name: "Updated Dosa",
+        image: food_32,
+        price: 15,
+        description: "Food provides essential nutrients for overall health and well-being",
+        category: "Tiffins"
+    }
+
+    
 ]

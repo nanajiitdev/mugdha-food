@@ -1,124 +1,107 @@
-.navbar{
-    padding: 20px 0px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-.navbar .logo{
-    width: 200px;
-    height: 80px;
-}
-.navbar-menu{
+.navbar {
   display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 40px;
+  background: #ffffff;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid #eee;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.navbar-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #ff4e4e;
+  font-size: 24px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.navbar-logo img {
+  width: 150px;    /* increase for larger logo */
+    height: auto;
+    object-fit: contain;
+}
+
+.navbar-menu {
+  display: flex;
+  gap: 25px;
   list-style: none;
-  gap: 20px;
-  color: #FF9933;
-  font-size: 18px;
-}
-.navbar-right{
-    display: flex;
-    align-items: center;
-    gap: 40px;
-}
-.navbar button{
- background: transparent;
- font-size: 16px;
- color: #FF9933;
- border: 1px solid tomato;
- padding: 10px 30px;
- border-radius: 50px;
- cursor: pointer;
- transition: 0.3s;
-}
-.navbar button:hover{
-    background:linear-gradient(135deg,#FF9933 44%,green 100%);
-    color: #ffffff;
-}
-.navbar .active{
-    padding-bottom: 2px;
-    border-bottom: 2px solid #FF9933;
-    padding-top: 2px;
-    border-top: 2px solid #FF9933;
- }
- .navbar li{
-    cursor: pointer;
- }
- .navbar-search-icon{
-    position: relative;
-    cursor: pointer;
- }
-
-.navbar-search-icon .dot{
-    position: absolute;
-    min-width: 10px;
-    min-height: 10px;
-    background-color: #FF9933;
-    border-radius: 5px;
-    top:-8px;
-    right: -8px;
-    cursor: pointer;
-}
-@media (max-width:1050px){
-    .navbar .logo{
-        width: 140px;
-    }
-    .navbar-menu{
-        gap: 20px;
-        font-size: 17px;
-    }
-    .navbar-right{
-        gap: 30px;
-    }
-    .navbar-right img{
-        width: 22px;
-    }
-    .navbar-right button{
-        padding: 8px 25px;
-    }
-}
-@media (max-width:900px){
-    .navbar .logo{
-        width: 120px;
-    }
-    .navbar-menu{
-        gap: 15px;
-        font-size: 16px;
-    }
-    .navbar-right{
-        gap: 20px;
-    }
-    .navbar-right img{
-        width: 20px;
-    }
-    .navbar-right button{
-        padding: 7px 20px;
-        font-size: 15px;
-    }
-}
-    @media (max-width:750px){
-   
-    .navbar-menu{
-        display: none;
-    }
-    
-}
-.cart-icon-wrapper {
-    position: relative;   /* Parent for positioning */
-    display: inline-block;
 }
 
-.cart-count {
-    position: absolute;
-    top: -6px;            /* adjust as needed */
-    right: -6px;          /* adjust as needed */
-    background-color: #FF9933;
-    color: white;
-    width: 20px;
-    height: 20px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 11px;
-    font-weight: bold;
+.navbar-menu a {
+  text-decoration: none;
+  color: #d21313;
+  font-size: 16px;
+  cursor: pointer;
+  
 }
+
+.navbar-menu .active {
+  color: #ff4e4e;
+  font-weight: bold;
+}
+
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  position: relative;
+}
+
+.login-btn {
+  padding: 6px 16px;
+  background: #ff4e4e;
+  border: none;
+  color: white;
+  border-radius: 18px;
+  cursor: pointer;
+}
+.logout-btn {
+  padding: 6px 16px;
+  background: #ff4e4e;
+  border: none;
+  color: white;
+  border-radius: 18px;
+  cursor: pointer;
+}
+.navbar-cart {
+  position: relative;
+}
+
+.navbar-cart img {
+  width: 36px;
+  filter: hue-rotate(-25deg) saturate(2); /* tomato Tint */
+}
+
+.cart-count-badge {
+  position: absolute;
+  top: -6px;
+  right: -8px;
+  background: red;
+  color: white;
+  padding: 2px 6px;
+  font-size: 12px;
+  border-radius: 50%;
+}
+.navbar-logo img {
+  height: 60px;   /* increase logo size */
+}
+
+.theme-toggle-btn {
+  margin-left: 12px;
+  padding: 4px 8px;
+  font-size: 14px;
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+}
+

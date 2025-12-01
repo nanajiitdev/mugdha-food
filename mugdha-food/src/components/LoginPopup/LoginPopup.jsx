@@ -1,35 +1,125 @@
-import React, { useState } from 'react'
-import './LoginPopup.css'
-import { assets } from '../../assets/assets'
-const LoginPopup = ({setShowLogin}) => {
-    const [currState,setCurrState] = useState("Login")
-  return (
-    <div className='login-popup'>
-       <form className="login-popup-container">
-          <div className="login-popup-title">
-            <h2>{currState}</h2>
-            <img onClick={()=>setShowLogin(false)} src={assets.cross_icon} alt="" />
-          </div>
-          <div className="login-popup-inputs">
-            {currState==="Login"?<></>:<input type="text" placeholder='Your Name' required />}
-            
-            <input type="email" placeholder='Your Email' required />
-            <input type="password" placeholder='Your password' required />
-          </div>
-          <button>{currState==="Sign Up"?"Create account":"Login"}</button>
-          <div className="login-popup-condition">
-            <input type="checkbox" required/>
-                <p>By continuing, i agree to the terms of use & privacy policy.</p>
-          </div>
-         {currState==="Login"
-           ?<p>Create a new account? <span onClick={()=>setCurrState("Sign Up")}>Click here</span></p>
-           :<p>Already have an account? <span onClick={()=>setCurrState("Login")}>Login here</span></p>
-        }
-          
-          
-       </form>
-    </div>
-  )
-}
+import React, { useState, useContext } from "react";
+import "./LoginPopup.css";
+import { API_BASE_URL } from "../../config";
+import { StoreContext } from "../../context/StoreContext";
 
-export default LoginPopup
+const LoginPopup = ({ setShowLogin }) => {
+  const [state, setState] = useState("login"); // login / register
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
+
+  // Import token + setter from context
+  const { setToken } = useContext(StoreContext);
+
+  // ---------------- LOGIN ----------------
+  const loginUser = async () => {
+    if (!username || !password) {
+      alert("Please fill all fields");
+      return;
+    }
+
+    try {
+      const response = await fetch(`${API_BASE_URL}/auth/login`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ username, password }),
+      });
+
+      const data = await response.json();
+
+      if (data?.token) {
+        // Save token in context
+        setToken(data.token);
+
+        // Persist token in localStorage
+        localStorage.setItem("token", data.token);
+
+        alert("Login Successful!");
+        setShowLogin(false);
+      } else {
+        alert("Invalid credentials");
+      }
+    } catch (error) {
+      console.error("Login error:", error);
+      alert("Backend not reachable");
+    }
+  };
+
+  // ---------------- REGISTER ----------------
+  const registerUser = async () => {
+    if (!username || !password) {
+      alert("Please fill all fields");
+      return;
+    }
+
+    try {
+      const response = await fetch(`${API_BASE_URL}/auth/register`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ username, password }),
+      });
+
+      const data = await response.json();
+
+      if (data?.id) {
+        alert("Registered successfully! Please login now.");
+        setState("login");
+      } else {
+        alert("Registration failed");
+      }
+    } catch (error) {
+      console.error("Register error:", error);
+      alert("Backend not reachable");
+    }
+  };
+
+  return (
+    <div className="login-popup">
+      <div className="login-container">
+
+        <h2>{state === "login" ? "Login" : "Register"}</h2>
+
+        <input
+          type="text"
+          placeholder="Username"
+          value={username}
+          onChange={(e) => setUsername(e.target.value)}
+        />
+
+        <input
+          type="password"
+          placeholder="Password"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+        />
+
+        {state === "login" ? (
+          <button onClick={loginUser}>Login</button>
+        ) : (
+          <button onClick={registerUser}>Register</button>
+        )}
+
+        <p>
+          {state === "login" ? (
+            <>
+              New user?{" "}
+              <span onClick={() => setState("register")}>Register here</span>
+            </>
+          ) : (
+            <>
+              Already have an account?{" "}
+              <span onClick={() => setState("login")}>Login here</span>
+            </>
+          )}
+        </p>
+
+        <button className="close-btn" onClick={() => setShowLogin(false)}>
+          Close
+        </button>
+
+      </div>
+    </div>
+  );
+};
+
+export default LoginPopup;

@@ -1,52 +1,110 @@
-import React, { useContext } from 'react'
-import './PlaceOrder.css'
-import { StoreContext } from '../../context/StoreContext'
-function PlaceOrder() {
-  const {getTotalCartAmount}= useContext(StoreContext);
-  return (
-   <form className="place-order">
-  <div className="place-order-left">
-      <p className="title">Delivery Information</p>
-      <div className="multi-fields">
-        <input type="text" placeholder='First Name'/>
-        <input type="text" placeholder='Last Name'/>
-      </div>
-      <input type="text"  placeholder='Email Address'/>
-      <input type="text"  placeholder='Street'/>
-      <div className="multi-fields">
-        <input type="text" placeholder='City'/>
-        <input type="text" placeholder='State'/>
-      </div>
-      <div className="multi-fields">
-        <input type="text" placeholder='Zip code'/>
-        <input type="text" placeholder='Country'/>
-      </div>
-      <input type="text" placeholder='Phone' />
-    </div>
-    <div className="place-order-right">
-         <div className="cart-total">
-          <h2>Cart Totals</h2>
-          <div>
-             <div className="cart-total-details">
-              <p>Subtotal</p>
-              <p>{getTotalCartAmount()}</p>
-             </div>
-             <hr />
-             <div className="cart-total-details">
-              <p>Delivery Fee</p>
-              <p>{getTotalCartAmount()===0?0:20}</p>
-             </div>
-             <hr />
-             <div className="cart-total-details">
-              <b>Total</b>
-              <b>{getTotalCartAmount()===0?0:getTotalCartAmount()+20}</b>
-             </div>
-          </div>
-           <button>PROCEED TO PAYMENT</button>
-        </div>
-    </div>
-   </form>
-  )
-}
+import React, { useContext, useState } from "react";
+import "./PlaceOrder.css";
+import { StoreContext } from "../../context/StoreContext";
+import { API_BASE_URL } from "../../config";
+import Loader from "../../components/Loader/Loader";   // <-- ADD LOADER IMPORT
 
-export default PlaceOrder
+const PlaceOrder = () => {
+  const { cartItems, foodList, getTotalCartAmount, setCartItems } =
+    useContext(StoreContext);
+
+  const [customerName, setCustomerName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [address, setAddress] = useState("");
+  const [loading, setLoading] = useState(false); // <-- loading state
+
+  // ----------------- PLACE ORDER FUNCTION -------------------
+  const placeOrder = async () => {
+    if (!customerName || !phone || !address) {
+      alert("Please fill all details");
+      return;
+    }
+
+    setLoading(true); // <-- SHOW LOADER
+
+    // Create order items from cart
+    const items = Object.keys(cartItems).map((id) => {
+      const food = foodList.find((f) => f.id === Number(id));
+
+      return {
+        foodId: food.id,
+        name: food.name,
+        price: food.price,
+        quantity: cartItems[id],
+      };
+    });
+
+    const orderData = {
+      userId: 1, // static user for now
+      customerName,
+      phone,
+      address,
+      totalAmount: getTotalCartAmount(),
+      items,
+    };
+
+    try {
+      const response = await fetch(`${API_BASE_URL}/orders`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(orderData),
+      });
+
+      if (response.ok) {
+        alert("Order placed successfully!");
+
+        // Reset cart after successful order
+        setCartItems({});
+        setCustomerName("");
+        setPhone("");
+        setAddress("");
+      } else {
+        alert("Something went wrong while placing the order");
+      }
+    } catch (error) {
+      console.error("Order error:", error);
+      alert("Failed to connect to backend");
+    }
+
+    setLoading(false); // <-- HIDE LOADER
+  };
+
+  return (
+    <div className="place-order">
+      {/* SHOW LOADER WHILE LOADING */}
+      {loading && <Loader />}
+
+      <h2>Place Your Order</h2>
+
+      <div className="order-form">
+
+        <input
+          type="text"
+          placeholder="Full Name"
+          value={customerName}
+          onChange={(e) => setCustomerName(e.target.value)}
+        />
+
+        <input
+          type="text"
+          placeholder="Phone Number"
+          value={phone}
+          onChange={(e) => setPhone(e.target.value)}
+        />
+
+        <textarea
+          placeholder="Delivery Address"
+          value={address}
+          onChange={(e) => setAddress(e.target.value)}
+        ></textarea>
+
+        <button className="place-order-btn" onClick={placeOrder}>
+          Pay ₹{getTotalCartAmount()} & Place Order
+        </button>
+
+      </div>
+    </div>
+  );
+};
+
+export default PlaceOrder;

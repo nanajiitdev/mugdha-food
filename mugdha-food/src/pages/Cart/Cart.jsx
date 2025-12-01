@@ -1,82 +1,75 @@
-import React, { useContext } from 'react'
-import './Cart.css'
-import { StoreContext } from '../../context/StoreContext';
-import { useNavigate } from 'react-router-dom';
+import React, { useContext } from "react";
+import "./Cart.css";
+import { StoreContext } from "../../context/StoreContext";
+import { Link } from "react-router-dom";
+
 const Cart = () => {
+  const { cartItems, foodList, addToCart, removeFromCart, getTotalCartAmount } =
+    useContext(StoreContext);
 
-  const { cartItems, food_list, removeFromCart , getTotalCartAmount} = useContext(StoreContext);
-  const navigate = useNavigate();
+  const total = getTotalCartAmount();
+  const base64Prefix = "data:image/png;base64,";
+
   return (
-    <div className='cart'>
-      <div className='cart-items'>
+    <div className="cart-container">
+      <h2>Your Cart</h2>
 
-        <div className='cart-items-title'>
-          <p>Items</p>
-          <p>Title</p>
-          <p>Price</p>
-          <p>Quantity</p>
-          <p>Total</p>
-          <p>Remove</p>
-        </div>
+      <div className="cart-items">
+        {Object.keys(cartItems).length === 0 ? (
+          <p>Your cart is empty</p>
+        ) : (
+          foodList
+            .filter((item) => cartItems[item.id])
+            .map((item) => {
 
-        <br />
-        <hr />
+              console.log("CART ITEM:", item);
 
-        {food_list.map((item, index) => {
+              return (
+                <div className="cart-item" key={item.id}>
+                  
+                  {/* FIX: Use imageBase64 (not image, not imageUrl) */}
+                  <img
+                    src={
+                      item.imageBase64
+                        ? (item.imageBase64.startsWith("data:")
+                            ? item.imageBase64
+                            : base64Prefix + item.imageBase64)
+                        : null
+                    }
+                    alt={item.name}
+                    className="cart-item-img"
+                  />
 
-          if (cartItems[item._id] > 0) {
-            return (
-              <div>
-                <div key={index} className='cart-items-title cart-items-item'>
-                  <img src={item.image} alt="" />
-                  <p>{item.name}</p>
-                  <p>{item.price}</p>
-                  <p>{cartItems[item._id]}</p>
-                  <p>{item.price * cartItems[item._id]}</p>
-                  <p onClick={()=>removeFromCart(item._id)} className='cross'>X</p>
+                  <div className="cart-item-details">
+                    <h3>{item.name}</h3>
+                    <p>₹{item.price}</p>
+
+                    <div className="cart-qty">
+                      <button onClick={() => removeFromCart(item.id)}>-</button>
+                      <span>{cartItems[item.id]}</span>
+                      <button onClick={() => addToCart(item.id)}>+</button>
+                    </div>
+                  </div>
+
+                  <p className="cart-item-total">
+                    ₹{item.price * cartItems[item.id]}
+                  </p>
                 </div>
-                <hr />
-              </div>
-            );
-          }
-        return null;
-
-        })}
+              );
+            })
+        )}
       </div>
-      <div className="cart-bottom">
-        <div className="cart-total">
-          <h2>Cart Totals</h2>
-          <div>
-             <div className="cart-total-details">
-              <p>Subtotal</p>
-              <p>{getTotalCartAmount()}</p>
-             </div>
-             <hr />
-             <div className="cart-total-details">
-              <p>Delivery Fee</p>
-              <p>{getTotalCartAmount()===0?0:20}</p>
-             </div>
-             <hr />
-             <div className="cart-total-details">
-              <b>Total</b>
-              <b>{getTotalCartAmount()===0?0:getTotalCartAmount()+20}</b>
-             </div>
-          </div>
-           <button onClick={()=>navigate('/order')}>PROCEED TO CHECKOUT</button>
+
+      {total > 0 && (
+        <div className="cart-summary">
+          <h3>Total Amount: ₹{total}</h3>
+          <Link to="/order">
+            <button className="checkout-btn">Proceed to Checkout</button>
+          </Link>
         </div>
-        <div className="cart-promocode">
-          <div>
-             <p>If you have promo code, Enter it here </p>
-             <div  className='cart-promocode-input'>
-                  <input type="text" placeholder='Promo code' />
-                  <button>Submit</button>
-             </div>
-            </div>
-      </div>
-      </div>
-      
+      )}
     </div>
-  )
-}
+  );
+};
 
-export default Cart
+export default Cart;

@@ -25,3 +25,30 @@ a{
     opacity: 1;
   }
 }
+/* Light theme */
+:root {
+  --bg: #ffffff;
+  --text: #111111;
+  --card-bg: #f5f5f5;
+  --border: #dddddd;
+  --navbar-bg: #ffffff;
+  --btn-bg: #ff4500;
+  --btn-text: #ffffff;
+}
+
+/* Dark theme */
+[data-theme="dark"] {
+  --bg: #121212;
+  --text: #e5e5e5;
+  --card-bg: #1e1e1e;
+  --border: #333333;
+  --navbar-bg: #1a1a1a;
+  --btn-bg: #ff5722;
+  --btn-text: #ffffff;
+}
+
+/* Apply globally */
+body {
+  background: var(--bg);
+  color: var(--text);
+}
